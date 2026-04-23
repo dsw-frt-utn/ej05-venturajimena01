@@ -27,6 +27,10 @@ public class ConsoleView
             else if (opcion == "2")
             {
                 Console.WriteLine("Agregando vehículo...");
+                Console.WriteLine("Funcionalidad no implementada.");
+                Console.WriteLine("Presione una tecla para volver al menú...");
+                Console.ReadLine();
+
             }
         }
         while (opcion != "3");
@@ -81,7 +85,7 @@ public class ConsoleView
         (double, double) totalConsumos = Controlador.CalcularConsumos(vehiculos);
         DibujarLinea();
         Console.WriteLine($"Total consumo Vehículos Eléctricos: {totalConsumos.Item1} kWh");
-        Console.WriteLine($"Total consumo Vehículos Combustible: {totalConsumos.Item2} Litros");
+        Console.WriteLine($"Total consumo Vehículos Combustible: {totalConsumos.Item2:F2} Litros");
         DibujarLinea();
         Console.Write("\n");
         Console.Write("\n");
@@ -90,6 +94,7 @@ public class ConsoleView
     }
     private static void DibujarEncabezado(params string[] columnas)
     {
+        Console.WriteLine();
         DibujarLinea();
         int ancho = Console.WindowWidth / columnas.Length;
 
@@ -131,6 +136,9 @@ public class ConsoleView
             Console.Write("|");
             CentrarTexto(vehiculo.GetKmARecorrer().ToString(), out l, ancho - 1, false);
             Console.Write("".PadRight(ancho - 1 - l));
+            Console.Write("\n");
         }
     }
+
+   
 }
